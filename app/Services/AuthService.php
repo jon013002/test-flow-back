@@ -27,22 +27,15 @@ class AuthService
             'password' => Hash::make($data['password']),
         ]);
 
-        $token = $user->createToken('auth_token')->plainTextToken;
-
-        return [
-            'user' => $user,
-            'token' => $token,
-        ];
+        $user['token'] = $user->createToken('auth_token')->plainTextToken;
+        return $user;
     }
 
     public function validateCredentials(string $email, string $password)
     {
         $user = $this->validateUserCredentialsAction->execute($email, $password);
-        $token = $user->createToken('auth-token')->plainTextToken;
-        return [
-            'user' => $user,
-            'token' => $token
-        ];
+        $user['token'] = $user->createToken('auth-token')->plainTextToken;
+        return $user;
     }
 
     public function getAuthenticatedUser(): User

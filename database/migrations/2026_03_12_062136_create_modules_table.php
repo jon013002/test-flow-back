@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignUuid('project_id')->constrained()->onDelete('cascade');
             $table->string('name');
             $table->mediumText('description')->nullable();
-            $table->mediumText('result');
+            $table->mediumText('result')->comment('Expected result');
             $table->timestamps();
             $table->softDeletes();
         });
